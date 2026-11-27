@@ -1,4 +1,4 @@
-import { businessConfig } from "@/config";
+import { businessConfig, assetsConfig } from "@/config";
 
 export interface Product {
   id: string;
@@ -90,7 +90,8 @@ export function getProductPhotoForSize(
   product?: Product,
   size?: string
 ): string {
-  if (!product) return "";
+  const fallback = "/assets/images/logo/3uqab-perfume-logo.png";
+  if (!product) return fallback;
   if (size && product.sizeImages && product.sizeImages[size]) {
     return product.sizeImages[size];
   }
@@ -100,5 +101,5 @@ export function getProductPhotoForSize(
       return product.gallery[sizeIdx];
     }
   }
-  return product.gallery?.[0] || product.image || "";
+  return product.gallery?.[0] || product.image || fallback;
 }

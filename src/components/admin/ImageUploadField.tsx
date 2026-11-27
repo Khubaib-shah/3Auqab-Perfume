@@ -2,7 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import toast from "react-hot-toast";
-import { siteConfig } from "@/config";
+import { siteConfig, assetsConfig } from "@/config";
 
 export type UploadSubfolder =
   | "products"
@@ -295,6 +295,9 @@ export default function ImageUploadField({
               <img
                 src={value}
                 alt={seoSlug}
+                onError={(e) => {
+                  (e.currentTarget as HTMLImageElement).src = assetsConfig.logo;
+                }}
                 style={{
                   width: "100%",
                   height: "100%",
@@ -428,6 +431,9 @@ export default function ImageUploadField({
               <img
                 src={value}
                 alt={seoSlug}
+                onError={(e) => {
+                  (e.currentTarget as HTMLImageElement).src = assetsConfig.logo;
+                }}
                 style={{
                   width: "100%",
                   height: "100%",

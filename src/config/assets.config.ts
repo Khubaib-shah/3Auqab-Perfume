@@ -35,9 +35,9 @@ export const assetsConfig: AssetsConfig = {
   },
 
   placeholders: {
-    product: "/assets/images/products/3uqab-perfume-product-placeholder-1.jpg",
-    avatar: "/assets/images/team/3uqab-default-customer-avatar.png",
-    banner: "/assets/images/banners/3uqab-signature-oud-sale-banner.png",
+    product: "/assets/images/logo/3uqab-perfume-logo.png",
+    avatar: "/assets/images/logo/3uqab-perfume-logo.png",
+    banner: "/assets/images/logo/3uqab-perfume-logo.png",
   },
 
   brandGallery: [

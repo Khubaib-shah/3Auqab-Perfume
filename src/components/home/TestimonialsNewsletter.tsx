@@ -4,6 +4,7 @@ import React, { useState, memo } from "react";
 import toast from "react-hot-toast";
 import { TestimonialItem } from "@/data/initialStoreSeed";
 import { siteConfig } from "@/data/siteConfig";
+import { assetsConfig } from "@/config";
 
 interface TestimonialsNewsletterProps {
   testimonials: TestimonialItem[];
@@ -61,7 +62,7 @@ function TestimonialsNewsletterComponent({
                           }`}
                         >
                           <div className="image">
-                            <img src={item.avatar} alt={item.name} />
+                            <img src={item.avatar || assetsConfig.logo} alt={item.name} onError={(e) => { (e.currentTarget as HTMLImageElement).src = assetsConfig.logo; }} style={{ objectFit: "contain" }} />
                           </div>
                           <div className="info">
                             <h3 className="name">

@@ -9,6 +9,7 @@ import SearchableSelect from "@/components/ui/SearchableSelect";
 import { useShopStore } from "@/store/useShopStore";
 import { useAdminStore } from "@/store/useAdminStore";
 import { siteConfig } from "@/data/siteConfig";
+import { assetsConfig } from "@/config";
 import { OrderRecord } from "@/data/initialStoreSeed";
 import { businessConfig } from "@/config";
 import pakistanLocations from "@/data/pakistanLocations.json";
@@ -182,8 +183,12 @@ export default function CheckoutClient() {
               <div className="product-thumb">
                 <Link href={`/product/${item.product.slug}`}>
                   <img
-                    src={item.product.orderThumb || item.product.image}
+                    src={item.product.orderThumb || item.product.image || assetsConfig.logo}
                     alt={item.product.name}
+                    onError={(e) => {
+                      (e.currentTarget as HTMLImageElement).src = assetsConfig.logo;
+                    }}
+                    style={{ objectFit: "contain" }}
                   />
                 </Link>
               </div>

@@ -17,7 +17,7 @@ import {
 } from "@/data/products";
 import { useShopStore } from "@/store/useShopStore";
 import { useAdminStore } from "@/store/useAdminStore";
-import { businessConfig } from "@/config";
+import { businessConfig, assetsConfig } from "@/config";
 
 interface ProductDetailsClientProps {
   product: Product;
@@ -54,7 +54,7 @@ export default function ProductDetailsClient({
   useEffect(() => {
     const defSize = getDefaultProductSize(product);
     setSelectedSize(defSize);
-    setActiveImage(getProductPhotoForSize(product, defSize));
+    setActiveImage(getProductPhotoForSize(product, defSize) || assetsConfig.logo);
   }, [product.id, product.slug]);
 
   // Compute thumbnail list for the product gallery
@@ -85,6 +85,9 @@ export default function ProductDetailsClient({
       list.unshift({ url: product.image, label: "Cover" });
     }
 
+    if (list.length === 0) {
+      list.push({ url: assetsConfig.logo, label: "3Uqab Perfume" });
+    }
     return list;
   }, [product]);
 
@@ -234,8 +237,11 @@ export default function ProductDetailsClient({
                   >
                     <img
                       id="img_zoom"
-                      src={activeImage}
+                      src={activeImage || assetsConfig.logo}
                       alt={product.name}
+                      onError={(e) => {
+                        (e.currentTarget as HTMLImageElement).src = assetsConfig.logo;
+                      }}
                       style={{
                         width: "100%",
                         height: "100%",
@@ -311,8 +317,11 @@ export default function ProductDetailsClient({
                             title={thumb.label || `Photo ${idx + 1}`}
                           >
                             <img
-                              src={thumb.url}
+                              src={thumb.url || assetsConfig.logo}
                               alt={thumb.label || product.name}
+                              onError={(e) => {
+                                (e.currentTarget as HTMLImageElement).src = assetsConfig.logo;
+                              }}
                               style={{
                                 width: "100%",
                                 height: "100%",
@@ -666,7 +675,8 @@ export default function ProductDetailsClient({
                                   className="avatar"
                                 >
                                   <img
-                                    src="/assets/images/team/3uqab-default-customer-avatar.png"
+                                    src={assetsConfig.logo}
+                                    onError={(e) => { (e.currentTarget as HTMLImageElement).src = assetsConfig.logo; }}
                                     alt={rev.author}
                                   />
                                 </a>
@@ -865,10 +875,8 @@ export default function ProductDetailsClient({
                       <div className="author">
                         <div className="avt">
                           <img
-                            src={
-                              storeTestimonials[0]?.avatar ||
-                              "/assets/images/team/3uqab-customer-review-avatar-1.png"
-                            }
+                            src={storeTestimonials[0]?.avatar || assetsConfig.logo}
+                            onError={(e) => { (e.currentTarget as HTMLImageElement).src = assetsConfig.logo; }}
                             alt={storeTestimonials[0]?.name || "Customer"}
                           />
                         </div>

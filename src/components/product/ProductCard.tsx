@@ -12,6 +12,7 @@ import {
   getProductPhotoForSize,
 } from "@/data/products";
 import { siteConfig } from "@/data/siteConfig";
+import { assetsConfig } from "@/config";
 import { useShopStore } from "@/store/useShopStore";
 
 interface ProductCardProps {
@@ -43,9 +44,10 @@ function ProductCardComponent({
 
   const defaultSize = getDefaultProductSize(product);
   const displayImage =
-    useBlackImage && product.blackCardImage
+    (useBlackImage && product.blackCardImage
       ? product.blackCardImage
-      : (getProductPhotoForSize(product, defaultSize) || product.image);
+      : (getProductPhotoForSize(product, defaultSize) || product.image)) ||
+    assetsConfig.logo;
 
   const displayPrice = getProductPriceForSize(product, defaultSize);
   const displayOldPrice = getProductOldPriceForSize(product, defaultSize);
@@ -99,6 +101,9 @@ function ProductCardComponent({
             <img
               src={displayImage}
               alt={product.name}
+              onError={(e) => {
+                (e.currentTarget as HTMLImageElement).src = assetsConfig.logo;
+              }}
               style={{
                 width: "100%",
                 height: "100%",

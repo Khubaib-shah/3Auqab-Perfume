@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import { useAdminStore } from "@/store/useAdminStore";
+import { assetsConfig } from "@/config";
 
 export default function BlogGridClient() {
   const blogs = useAdminStore((s) => s.blogs);
@@ -47,7 +48,7 @@ export default function BlogGridClient() {
                       <div className="blog-item">
                         <div className="post-format">
                           <Link href={`/blog/${post.slug}`}>
-                            <img src={post.image} alt={post.title} />
+                            <img src={post.image || assetsConfig.logo} alt={post.title} onError={(e) => { (e.currentTarget as HTMLImageElement).src = assetsConfig.logo; }} />
                           </Link>
                         </div>
                         <div className="post-info">
@@ -68,8 +69,10 @@ export default function BlogGridClient() {
                             <div className="author">
                               <div className="avt">
                                 <img
-                                  src={post.authorAvatar}
+                                  src={post.authorAvatar || assetsConfig.logo}
                                   alt={post.author}
+                                  onError={(e) => { (e.currentTarget as HTMLImageElement).src = assetsConfig.logo; }}
+                                  style={{ objectFit: "contain" }}
                                 />
                               </div>
                               <h3 className="name">{post.author}</h3>

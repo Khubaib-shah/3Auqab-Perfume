@@ -5,6 +5,7 @@ import toast from "react-hot-toast";
 import { useAdminStore } from "@/store/useAdminStore";
 import { CategoryItem } from "@/data/initialStoreSeed";
 import { generateSlug } from "@/lib/slug";
+import { assetsConfig } from "@/config";
 import ImageUploadField from "./ImageUploadField";
 
 export default function CategoriesModule() {
@@ -27,7 +28,7 @@ export default function CategoriesModule() {
     setSlug("");
     setIsSlugManual(false);
     setDescription("");
-    setImage("/assets/images/products/3uqab-perfume-product-placeholder-1.jpg");
+    setImage(assetsConfig.logo);
     setShowInNav(true);
     setModalOpen(true);
   };
@@ -38,7 +39,7 @@ export default function CategoriesModule() {
     setSlug(cat.slug);
     setIsSlugManual(true);
     setDescription(cat.description);
-    setImage(cat.image || "/assets/images/products/3uqab-perfume-product-placeholder-1.jpg");
+    setImage(cat.image || assetsConfig.logo);
     setShowInNav(cat.showInNav);
     setModalOpen(true);
   };
@@ -65,7 +66,7 @@ export default function CategoriesModule() {
               name: name.trim(),
               slug: generatedSlug,
               description: description.trim(),
-              image: image.trim(),
+              image: image.trim() || assetsConfig.logo,
               showInNav,
             }
           : c
@@ -79,7 +80,7 @@ export default function CategoriesModule() {
         slug: generatedSlug,
         description:
           description.trim() || `3Uqab ${name.trim()} collection.`,
-        image: image.trim(),
+        image: image.trim() || assetsConfig.logo,
         isActive: true,
         showInNav,
         sortOrder: categories.length + 1,

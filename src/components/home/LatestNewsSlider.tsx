@@ -3,6 +3,7 @@
 import React, { useState, useEffect, memo } from "react";
 import Link from "next/link";
 import { BlogPost } from "@/data/blogs";
+import { assetsConfig } from "@/config";
 
 interface LatestNewsSliderProps {
   posts: BlogPost[];
@@ -63,8 +64,11 @@ function LatestNewsSliderComponent({ posts }: LatestNewsSliderProps) {
                         <div className="post-thumb">
                           <Link href={`/blog/${post.slug}`}>
                             <img
-                              src={post.sliderThumb || post.image}
+                              src={post.sliderThumb || post.image || assetsConfig.logo}
                               alt={post.title}
+                              onError={(e) => {
+                                (e.currentTarget as HTMLImageElement).src = assetsConfig.logo;
+                              }}
                             />
                           </Link>
                         </div>
@@ -84,8 +88,11 @@ function LatestNewsSliderComponent({ posts }: LatestNewsSliderProps) {
                             <div className="blog-meta-wrapp">
                               <span className="author">
                                 <img
-                                  src={post.authorAvatar}
+                                  src={post.authorAvatar || assetsConfig.logo}
                                   alt={post.author}
+                                  onError={(e) => {
+                                    (e.currentTarget as HTMLImageElement).src = assetsConfig.logo;
+                                  }}
                                   style={{
                                     width: 32,
                                     height: 32,

@@ -7,7 +7,7 @@ import toast from "react-hot-toast";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import { useShopStore } from "@/store/useShopStore";
 import { useAdminStore } from "@/store/useAdminStore";
-import { businessConfig, siteConfig } from "@/config";
+import { businessConfig, siteConfig, assetsConfig } from "@/config";
 
 export default function CartClient() {
   const router = useRouter();
@@ -164,9 +164,14 @@ export default function CartClient() {
                                     <img
                                       src={
                                         item.product.cartThumb ||
-                                        item.product.image
+                                        item.product.image ||
+                                        assetsConfig.logo
                                       }
                                       alt={item.product.name}
+                                      onError={(e) => {
+                                        (e.currentTarget as HTMLImageElement).src = assetsConfig.logo;
+                                      }}
+                                      style={{ objectFit: "contain" }}
                                       className="attachment-shop_thumbnail size-shop_thumbnail wp-post-image"
                                     />
                                   </Link>

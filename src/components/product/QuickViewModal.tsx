@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { useShopStore } from "@/store/useShopStore";
 import { siteConfig } from "@/data/siteConfig";
+import { assetsConfig } from "@/config";
 import { businessConfig } from "@/config";
 import {
   DEFAULT_PRODUCT_SIZE,
@@ -36,7 +37,8 @@ export default function QuickViewModal() {
       setActiveImage(
         getProductPhotoForSize(quickViewProduct, initialSize) ||
           quickViewProduct.gallery[0] ||
-          quickViewProduct.image
+          quickViewProduct.image ||
+          assetsConfig.logo
       );
       setQuantity(1);
     }
@@ -196,8 +198,11 @@ export default function QuickViewModal() {
                 }}
               >
                 <img
-                  src={activeImage || quickViewProduct.image}
+                  src={activeImage || quickViewProduct.image || assetsConfig.logo}
                   alt={quickViewProduct.name}
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).src = assetsConfig.logo;
+                  }}
                   style={{
                     width: "100%",
                     height: "100%",
@@ -247,8 +252,11 @@ export default function QuickViewModal() {
                       title={thumb.label || `Photo ${i + 1}`}
                     >
                       <img
-                        src={thumb.url}
+                        src={thumb.url || assetsConfig.logo}
                         alt={`${quickViewProduct.name} ${i + 1}`}
+                        onError={(e) => {
+                          (e.currentTarget as HTMLImageElement).src = assetsConfig.logo;
+                        }}
                         style={{
                           width: "100%",
                           height: "54px",

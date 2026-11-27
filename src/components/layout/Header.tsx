@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { siteConfig } from "@/data/siteConfig";
+import { assetsConfig } from "@/config";
 import { navigationConfig } from "@/config";
 import {
   Product,
@@ -335,12 +336,17 @@ export default function Header() {
                       onClick={() => setCartOpen(false)}
                     >
                       <img
-                        src={item.product.image}
+                        src={item.product.image || assetsConfig.logo}
                         alt={item.product.name}
+                        onError={(e) => {
+                          (e.currentTarget as HTMLImageElement).src = assetsConfig.logo;
+                        }}
                         style={{
                           width: "55px",
                           height: "55px",
-                          objectFit: "cover",
+                          objectFit: "contain",
+                          padding: "2px",
+                          background: "#ffffff",
                         }}
                       />
                     </Link>
@@ -607,7 +613,7 @@ export default function Header() {
                               className="search-product-item"
                               onClick={() => setSearchFocused(false)}
                             >
-                              <img src={p.image} alt={p.name} className="search-prod-thumb" />
+                              <img src={p.image || assetsConfig.logo} alt={p.name} className="search-prod-thumb" onError={(e) => { (e.currentTarget as HTMLImageElement).src = assetsConfig.logo; }} style={{ objectFit: "contain" }} />
                               <div className="search-prod-info">
                                 <span className="search-prod-name">{p.name}</span>
                                 <span className="search-prod-category">{p.category}</span>
@@ -793,7 +799,7 @@ export default function Header() {
                               className="search-product-item"
                               onClick={() => setMobileSearchOpen(false)}
                             >
-                              <img src={p.image} alt={p.name} className="search-prod-thumb" />
+                              <img src={p.image || assetsConfig.logo} alt={p.name} className="search-prod-thumb" onError={(e) => { (e.currentTarget as HTMLImageElement).src = assetsConfig.logo; }} style={{ objectFit: "contain" }} />
                               <div className="search-prod-info">
                                 <span className="search-prod-name">{p.name}</span>
                                 <span className="search-prod-category">{p.category}</span>

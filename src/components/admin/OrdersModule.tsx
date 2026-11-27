@@ -8,6 +8,7 @@ import {
   OrderStatus,
   PaymentStatus,
 } from "@/data/initialStoreSeed";
+import { assetsConfig } from "@/config";
 
 const STATUS_OPTIONS: OrderStatus[] = [
   "PENDING",
@@ -101,8 +102,7 @@ export default function OrdersModule() {
     const itemsList = order.items
       .map(
         (i) =>
-          `• ${i.productName} (${i.variantSize}) x${i.quantity} - ${
-            settings.currency
+          `• ${i.productName} (${i.variantSize}) x${i.quantity} - ${settings.currency
           } ${i.unitPrice * i.quantity}`
       )
       .join("\n");
@@ -123,8 +123,7 @@ export default function OrdersModule() {
     const itemsList = order.items
       .map(
         (i) =>
-          `- ${i.productName} (${i.variantSize}) x${i.quantity}: ${
-            settings.currency
+          `- ${i.productName} (${i.variantSize}) x${i.quantity}: ${settings.currency
           } ${i.unitPrice * i.quantity}`
       )
       .join("\n");
@@ -161,9 +160,8 @@ export default function OrdersModule() {
                 key={st}
                 type="button"
                 onClick={() => setStatusFilter(st)}
-                className={`admin-pill-tab ${
-                  statusFilter === st ? "active" : ""
-                }`}
+                className={`admin-pill-tab ${statusFilter === st ? "active" : ""
+                  }`}
               >
                 {st} ({count})
               </button>
@@ -432,13 +430,19 @@ export default function OrdersModule() {
                       }}
                     >
                       <img
-                        src={item.image}
+                        src={item.image || assetsConfig.logo}
                         alt={item.productName}
+                        onError={(e) => {
+                          (e.currentTarget as HTMLImageElement).src = assetsConfig.logo;
+                        }}
                         style={{
                           width: "44px",
                           height: "44px",
-                          objectFit: "cover",
+                          objectFit: "contain",
+                          padding: "2px",
+                          background: "#ffffff",
                           border: "1px solid #eee",
+                          borderRadius: "4px",
                         }}
                       />
                       <div>
@@ -454,7 +458,7 @@ export default function OrdersModule() {
                         <div style={{ fontSize: "12px", color: "#888888" }}>
                           Size: {item.variantSize}
                           {item.variantFinish &&
-                          item.variantFinish !== "Standard"
+                            item.variantFinish !== "Standard"
                             ? ` | ${item.variantFinish}`
                             : ""}
                         </div>

@@ -16,7 +16,7 @@ export const initialPerfumeCatalog: AdminProduct[] = [
     image: "/assets/images/products/3uqab-marj-arabian-oud-perfume.jpg",
     blackCardImage: "/assets/images/products/3uqab-white-oud-arabian-perfume.jpg",
     gallery: [
-      "/assets/images/products/3uqab-perfume-product-placeholder-1.jpg",
+      "/assets/images/logo/3uqab-perfume-logo.png",
       "/assets/images/products/details-item-2.jpg",
       "/assets/images/products/details-item-3.jpg",
       "/assets/images/products/details-item-4.jpg",

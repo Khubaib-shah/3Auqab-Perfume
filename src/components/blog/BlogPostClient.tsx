@@ -104,7 +104,7 @@ export default function BlogPostClient({
             <div className="site-main">
               <div className="post-item">
                 <div className="post-format">
-                  <img src={post.image} alt={post.title} />
+                  <img src={post.image || assetsConfig.logo} alt={post.title} onError={(e) => { (e.currentTarget as HTMLImageElement).src = assetsConfig.logo; }} />
                 </div>
                 <div className="post-infor">
                   <div className="category-blog">
@@ -137,7 +137,7 @@ export default function BlogPostClient({
                         <div className="blog-item related-blog-card">
                           <div className="post-format">
                             <Link href={`/blog/${rel.slug}`}>
-                              <img src={rel.image} alt={rel.title} />
+                              <img src={rel.image || assetsConfig.logo} alt={rel.title} onError={(e) => { (e.currentTarget as HTMLImageElement).src = assetsConfig.logo; }} />
                             </Link>
                           </div>
                           <div className="post-info">
@@ -215,7 +215,7 @@ export default function BlogPostClient({
                 <div className="author-view">
                   <div className="author">
                     <div className="avt">
-                      <img src={post.authorAvatar} alt={post.author} />
+                      <img src={post.authorAvatar || assetsConfig.logo} alt={post.author} onError={(e) => { (e.currentTarget as HTMLImageElement).src = assetsConfig.logo; }} style={{ objectFit: "contain" }} />
                     </div>
                     <h3 className="name">{post.author}</h3>
                   </div>

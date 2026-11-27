@@ -38,7 +38,7 @@ export default function ProductsModule() {
   const [inStock, setInStock] = useState<boolean>(true);
   const [isNew, setIsNew] = useState<boolean>(true);
   const [isWeeklyFeatured, setIsWeeklyFeatured] = useState<boolean>(true);
-  const [image, setImage] = useState("/assets/images/products/3uqab-perfume-product-placeholder-1.jpg");
+  const [image, setImage] = useState(assetsConfig.logo);
   const [topNotes, setTopNotes] = useState("");
   const [heartNotes, setHeartNotes] = useState("");
   const [baseNotes, setBaseNotes] = useState("");
@@ -84,7 +84,7 @@ export default function ProductsModule() {
     setInStock(true);
     setIsNew(true);
     setIsWeeklyFeatured(true);
-    setImage(assetsConfig.placeholders.product);
+    setImage(assetsConfig.logo);
     setTopNotes("Bergamot, Saffron, Pink Pepper");
     setHeartNotes("Damask Rose, Jasmine, Orris");
     setBaseNotes("Royal Oud, Vanilla, White Musk");
@@ -161,7 +161,7 @@ export default function ProductsModule() {
       sizeImagesMap["15ml"] ||
       sizeImagesMap["30ml"] ||
       sizeImagesMap["100ml"] ||
-      assetsConfig.placeholders.product;
+      assetsConfig.logo;
 
     // Build ordered gallery of all bottle images
     const galleryItems: string[] = [];
@@ -175,7 +175,7 @@ export default function ProductsModule() {
       galleryItems.unshift(primaryImage);
     }
     if (galleryItems.length === 0) {
-      galleryItems.push(primaryImage);
+      galleryItems.push(primaryImage || assetsConfig.logo);
     }
 
     const newProductObj: AdminProduct = {
@@ -323,13 +323,19 @@ export default function ProductsModule() {
                       }}
                     >
                       <img
-                        src={prod.image}
+                        src={prod.image || assetsConfig.logo}
                         alt={prod.name}
+                        onError={(e) => {
+                          (e.currentTarget as HTMLImageElement).src = assetsConfig.logo;
+                        }}
                         style={{
                           width: "44px",
                           height: "44px",
-                          objectFit: "cover",
+                          objectFit: "contain",
+                          padding: "2px",
+                          background: "#ffffff",
                           border: "1px solid #eee",
+                          borderRadius: "4px",
                         }}
                       />
                       <div>
