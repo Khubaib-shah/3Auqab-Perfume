@@ -145,10 +145,6 @@ export default function AboutPage() {
                                   alt={member.name}
                                   width={240}
                                   height={240}
-                                  onError={(e) => {
-                                    (e.currentTarget as HTMLImageElement).src =
-                                      "/assets/images/logo/3uqab-perfume-logo.png";
-                                  }}
                                   style={{
                                     width: "100%",
                                     height: "100%",
