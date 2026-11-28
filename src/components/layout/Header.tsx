@@ -570,7 +570,7 @@ export default function Header() {
                           </button>
                         )}
                         <button className="btn-search" type="submit" aria-label="Search fragrances">
-                          <span className="icon-search"></span>
+                          <i className="fa fa-search" aria-hidden="true" style={{ fontSize: "16px", color: "var(--color-primary, #ab8e66)" }}></i>
                         </button>
                       </div>
                     </div>

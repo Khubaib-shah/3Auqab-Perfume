@@ -4064,7 +4064,32 @@ body {
   }
 }
 
-/* Accessibility & Color Contrast Optimizations */
+/* Flaticon to FontAwesome mappings for clean, zero-dependency icon rendering */
+.form-search .form-content .btn-search .icon-search::before,
+.block-search .icon-search::before,
+.icon-search::before {
+  content: "\f002" !important;
+  font-family: 'FontAwesome' !important;
+  font-size: 16px;
+  display: inline-block;
+}
+.grid-view-mode .modes-mode.mode-grid::before {
+  content: "\f009" !important;
+  font-family: 'FontAwesome' !important;
+}
+.grid-view-mode .modes-mode.mode-list::before {
+  content: "\f00b" !important;
+  font-family: 'FontAwesome' !important;
+}
+.product-item .thumb-group .quick-wiew-button::before,
+.product-item.style-3 .button.quick-wiew-button::before {
+  content: "\f002" !important;
+  font-family: 'FontAwesome' !important;
+}
+.product-item .thumb-group .loop-form-add-to-cart .single_add_to_cart_button::before {
+  content: "\f290" !important;
+  font-family: 'FontAwesome' !important;
+}
 .flash .onnew {
   background-color: #8c6f49 !important;
   color: #ffffff !important;
