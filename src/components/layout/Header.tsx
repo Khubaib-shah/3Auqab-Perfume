@@ -460,7 +460,7 @@ export default function Header() {
         data-app="app-dropdown"
         title="Account Login"
       >
-        <span className="flaticon-user"></span>
+        <span className="fa fa-user-o" style={{ fontSize: "18px" }}></span>
       </a>
       <div className="header-account app-submenu">
         <div className="header-user-form-tabs">

@@ -48,7 +48,7 @@ function InstagramFeedComponent({ facebookUrl = "#" }: InstagramFeedProps) {
                     </a>
                     <span className="text">
                       <i
-                        className="icon flaticon-instagram"
+                        className="icon fa fa-instagram"
                         aria-hidden="true"
                       />
                     </span>

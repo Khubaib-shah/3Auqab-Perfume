@@ -121,7 +121,7 @@ export default function Footer() {
                     className="newsletter-form-wrap"
                   >
                     <div className="list">
-                      Subscribe for exclusive Arabian Oud launches and <br />{" "}
+                      Subscribe for exclusive 3Uqab Fragrances launches and <br />{" "}
                       private member fragrance offers
                     </div>
                     <input

@@ -100,7 +100,7 @@ export default function RootLayout({
           fetchPriority="high"
         />
         <link rel="stylesheet" href="/assets/css/bootstrap.min.css" />
-        <link rel="stylesheet" href="/assets/css/style.css" />
+        <link rel="stylesheet" href="/assets/css/style.min.css" />
         <link href={themeConfig.fonts.googleFontUrl} rel="stylesheet" />
 
         {/* High performance: load non-critical icons and secondary widget styles without render blocking */}
@@ -122,17 +122,11 @@ export default function RootLayout({
           media="print"
           id="css-mobile-menu"
         />
-        <link
-          rel="stylesheet"
-          href="/assets/fonts/flaticon/flaticon.css"
-          media="print"
-          id="css-flaticon"
-        />
         <script
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
-                var ids = ['css-fa', 'css-slick', 'css-mobile-menu', 'css-flaticon'];
+                var ids = ['css-fa', 'css-slick', 'css-mobile-menu'];
                 function activate() {
                   ids.forEach(function(id) {
                     var el = document.getElementById(id);
@@ -151,7 +145,6 @@ export default function RootLayout({
           <link rel="stylesheet" href="/assets/css/font-awesome.min.css" />
           <link rel="stylesheet" href="/assets/css/slick.css" />
           <link rel="stylesheet" href="/assets/css/mobile-menu.css" />
-          <link rel="stylesheet" href="/assets/fonts/flaticon/flaticon.css" />
         </noscript>
         <script
           type="application/ld+json"

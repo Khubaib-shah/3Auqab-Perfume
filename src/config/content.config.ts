@@ -222,19 +222,19 @@ export const contentConfig: ContentConfig = {
 
     features: [
       {
-        iconClass: "flaticon-rocket-ship",
+        iconClass: "fa fa-rocket",
         title: "Express Karachi Delivery",
         description:
           "Fast & reliable delivery exclusively across Karachi with Cash on Delivery (COD). Free delivery on orders above Rs 3,000.",
       },
       {
-        iconClass: "flaticon-return",
+        iconClass: "fa fa-certificate",
         title: "100% Pure & Potent Oils",
         description:
           "Handcrafted concentrated attars, aged Dehn Al Oud, and luxury EDPs guaranteed for 12+ hours of lasting sillage.",
       },
       {
-        iconClass: "flaticon-padlock",
+        iconClass: "fa fa-shield",
         title: "Fragrance Concierge",
         description:
           "Direct consultation to help you discover your signature note or select an exclusive gift. We are here to assist you.",
