@@ -49,6 +49,11 @@ export default function ProductDetailsClient({
   const [isZoomed, setIsZoomed] = useState(false);
   const [zoomPos, setZoomPos] = useState({ x: 50, y: 50 });
   const [quantity, setQuantity] = useState(1);
+  const [isImgLoaded, setIsImgLoaded] = useState(false);
+
+  useEffect(() => {
+    setIsImgLoaded(false);
+  }, [activeImage]);
 
   // Sync state when product changes
   useEffect(() => {
@@ -231,12 +236,41 @@ export default function ProductDetailsClient({
                       justifyContent: "center",
                     }}
                   >
+                    {/* 3Uqab Brand Logo Placeholder (Fades out when bottle photo loads) */}
+                    <div
+                      style={{
+                        position: "absolute",
+                        inset: 0,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        padding: "30px",
+                        background: "#ffffff",
+                        opacity: isImgLoaded ? 0 : 1,
+                        transition: "opacity 0.4s ease-in-out",
+                        pointerEvents: "none",
+                        zIndex: 1,
+                      }}
+                    >
+                      <img
+                        src={assetsConfig.logo}
+                        alt="3Uqab Logo"
+                        style={{
+                          maxWidth: "60%",
+                          maxHeight: "60%",
+                          objectFit: "contain",
+                          opacity: 0.85,
+                        }}
+                      />
+                    </div>
                     <img
                       id="img_zoom"
                       src={activeImage || assetsConfig.logo}
                       alt={product.name}
+                      onLoad={() => setIsImgLoaded(true)}
                       onError={(e) => {
                         (e.currentTarget as HTMLImageElement).src = assetsConfig.logo;
+                        setIsImgLoaded(true);
                       }}
                       style={{
                         width: "100%",
@@ -247,10 +281,12 @@ export default function ProductDetailsClient({
                         transform: isZoomed ? "scale(2.2)" : "scale(1)",
                         transition: isZoomed
                           ? "transform 0.08s ease-out"
-                          : "transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)",
+                          : "transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease-in-out",
                         willChange: "transform, transform-origin",
                         userSelect: "none",
-                        opacity: isOutOfStock ? 0.88 : 1,
+                        opacity: isOutOfStock ? 0.88 : (isImgLoaded ? 1 : 0),
+                        position: "relative",
+                        zIndex: 2,
                       }}
                     />
                     {isOutOfStock && (

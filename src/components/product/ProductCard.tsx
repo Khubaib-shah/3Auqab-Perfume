@@ -30,6 +30,7 @@ function ProductCardComponent({
 }: ProductCardProps) {
   const router = useRouter();
   const [mounted, setMounted] = useState(false);
+  const [imgLoaded, setImgLoaded] = useState(false);
   const { addToCart, toggleWishlist, wishlist } = useShopStore();
 
   useEffect(() => {
@@ -98,9 +99,37 @@ function ProductCardComponent({
               overflow: "hidden",
             }}
           >
+            {/* 3Uqab Brand Logo Placeholder (Fades out when image loads) */}
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                padding: "16px",
+                background: "#ffffff",
+                opacity: imgLoaded ? 0 : 1,
+                transition: "opacity 0.35s ease-in-out",
+                pointerEvents: "none",
+                zIndex: 1,
+              }}
+            >
+              <img
+                src={assetsConfig.logo}
+                alt="3Uqab Placeholder"
+                style={{
+                  maxWidth: "55%",
+                  maxHeight: "55%",
+                  objectFit: "contain",
+                  opacity: 0.8,
+                }}
+              />
+            </div>
             <img
               src={displayImage}
               alt={product.name}
+              onLoad={() => setImgLoaded(true)}
               onError={(e) => {
                 (e.currentTarget as HTMLImageElement).src = assetsConfig.logo;
               }}
@@ -109,7 +138,10 @@ function ProductCardComponent({
                 height: "100%",
                 objectFit: "contain",
                 padding: "8px",
-                opacity: isOutOfStock ? 0.88 : 1,
+                opacity: isOutOfStock ? 0.88 : (imgLoaded ? 1 : 0),
+                transition: "opacity 0.35s ease-in-out",
+                position: "relative",
+                zIndex: 2,
               }}
             />
           </Link>

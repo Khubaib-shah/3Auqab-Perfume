@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import ProductDetailsClient from "@/components/product/ProductDetailsClient";
 import { initialPerfumeCatalog } from "@/data/perfumeCatalog";
 import { siteConfig } from "@/data/siteConfig";
+import { assetsConfig } from "@/config";
 import { readDbAsync } from "@/lib/db";
 import { Product } from "@/data/products";
 
@@ -10,6 +11,30 @@ interface PageProps {
 }
 
 export const dynamicParams = true;
+
+function getFallbackProduct(slug: string): Product {
+  const formattedName = slug
+    .split("-")
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+
+  return {
+    id: slug,
+    slug,
+    name: formattedName || "3Uqab Fragrance",
+    category: "Unisex Collection",
+    price: 2000,
+    image: assetsConfig.logo,
+    gallery: [assetsConfig.logo],
+    sizes: ["15ml", "30ml", "50ml", "100ml"],
+    inStock: true,
+    rating: 5,
+    reviewsCount: 12,
+    shortBullets: [],
+    description: [],
+    sku: "3UQ-EDP",
+  };
+}
 
 async function getProductBySlug(slug: string): Promise<Product | null> {
   try {
@@ -37,7 +62,7 @@ export async function generateMetadata({
   const product =
     (await getProductBySlug(slug)) ||
     initialPerfumeCatalog.find((p) => p.slug === slug) ||
-    initialPerfumeCatalog[0];
+    getFallbackProduct(slug);
 
   return {
     title: `${product.name} - ${product.category}`,
@@ -55,7 +80,7 @@ export default async function ProductDetailsPage({ params }: PageProps) {
   const product =
     (await getProductBySlug(slug)) ||
     initialPerfumeCatalog.find((p) => p.slug === slug) ||
-    initialPerfumeCatalog[0];
+    getFallbackProduct(slug);
 
   const productJsonLd = {
     "@context": "https://schema.org",

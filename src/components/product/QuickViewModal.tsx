@@ -29,6 +29,11 @@ export default function QuickViewModal() {
   const [activeImage, setActiveImage] = useState<string>("");
   const [selectedSize, setSelectedSize] = useState<string>(DEFAULT_PRODUCT_SIZE);
   const [quantity, setQuantity] = useState<number>(1);
+  const [isImgLoaded, setIsImgLoaded] = useState(false);
+
+  useEffect(() => {
+    setIsImgLoaded(false);
+  }, [activeImage]);
 
   useEffect(() => {
     if (quickViewProduct) {
@@ -196,9 +201,37 @@ export default function QuickViewModal() {
                   overflow: "hidden",
                 }}
               >
+                {/* 3Uqab Brand Logo Placeholder (Fades out when bottle photo loads) */}
+                <div
+                  style={{
+                    position: "absolute",
+                    inset: 0,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    padding: "24px",
+                    background: "#ffffff",
+                    opacity: isImgLoaded ? 0 : 1,
+                    transition: "opacity 0.4s ease-in-out",
+                    pointerEvents: "none",
+                    zIndex: 1,
+                  }}
+                >
+                  <img
+                    src={assetsConfig.logo}
+                    alt="3Uqab Logo"
+                    style={{
+                      maxWidth: "60%",
+                      maxHeight: "60%",
+                      objectFit: "contain",
+                      opacity: 0.85,
+                    }}
+                  />
+                </div>
                 <img
                   src={activeImage || quickViewProduct.image || assetsConfig.logo}
                   alt={quickViewProduct.name}
+                  onLoad={() => setIsImgLoaded(true)}
                   onError={(e) => {
                     (e.currentTarget as HTMLImageElement).src = assetsConfig.logo;
                   }}
@@ -206,7 +239,10 @@ export default function QuickViewModal() {
                     width: "100%",
                     height: "100%",
                     objectFit: "contain",
-                    opacity: isOutOfStock ? 0.88 : 1,
+                    opacity: isOutOfStock ? 0.88 : (isImgLoaded ? 1 : 0),
+                    transition: "opacity 0.4s ease-in-out",
+                    position: "relative",
+                    zIndex: 2,
                   }}
                 />
                 {isOutOfStock && (
