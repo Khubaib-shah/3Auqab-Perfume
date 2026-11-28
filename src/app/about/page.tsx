@@ -26,7 +26,15 @@ export default function AboutPage() {
               <div className="page-main-content">
                 {/* Header Banner */}
                 <div className="header-banner banner-image">
-                  <div className="banner-wrap">
+                  <div
+                    className="banner-wrap"
+                    style={{
+                      backgroundImage: "url(/assets/images/banners/3uqab-karachi-perfume-atelier-about-banner.jpg)",
+                      backgroundPosition: "center",
+                      backgroundRepeat: "no-repeat",
+                      backgroundSize: "cover",
+                    }}
+                  >
                     <div className="banner-header">
                       <div className="col-lg-6 col-md-7 col-lg-offset-5 col-md-offset-5 col-sm-8 col-sm-offset-4 col-xs-12">
                         <div className="content-inner">
@@ -133,10 +141,21 @@ export default function AboutPage() {
                             <div className="team-member-item">
                               <div className="member_avatar">
                                 <img
-                                  src={member.avatar}
+                                  src={member.avatar || "/assets/images/logo/3uqab-perfume-logo.png"}
                                   alt={member.name}
                                   width={240}
                                   height={240}
+                                  onError={(e) => {
+                                    (e.currentTarget as HTMLImageElement).src =
+                                      "/assets/images/logo/3uqab-perfume-logo.png";
+                                  }}
+                                  style={{
+                                    width: "100%",
+                                    height: "100%",
+                                    objectFit: member.avatar.includes("logo") ? "contain" : "cover",
+                                    padding: member.avatar.includes("logo") ? "24px" : "0",
+                                    background: "#ffffff",
+                                  }}
                                 />
                               </div>
                               <h5 className="member_name">{member.name}</h5>

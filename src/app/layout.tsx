@@ -101,51 +101,10 @@ export default function RootLayout({
         />
         <link rel="stylesheet" href="/assets/css/bootstrap.min.css" />
         <link rel="stylesheet" href="/assets/css/style.css" />
+        <link rel="stylesheet" href="/assets/css/font-awesome.min.css" />
+        <link rel="stylesheet" href="/assets/css/slick.css" />
+        <link rel="stylesheet" href="/assets/css/mobile-menu.css" />
         <link href={themeConfig.fonts.googleFontUrl} rel="stylesheet" />
-
-        {/* High performance: load non-critical icons and secondary widget styles without render blocking */}
-        <link
-          rel="stylesheet"
-          href="/assets/css/font-awesome.min.css"
-          media="print"
-          id="css-fa"
-        />
-        <link
-          rel="stylesheet"
-          href="/assets/css/slick.css"
-          media="print"
-          id="css-slick"
-        />
-        <link
-          rel="stylesheet"
-          href="/assets/css/mobile-menu.css"
-          media="print"
-          id="css-mobile-menu"
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                var ids = ['css-fa', 'css-slick', 'css-mobile-menu'];
-                function activate() {
-                  ids.forEach(function(id) {
-                    var el = document.getElementById(id);
-                    if (el) el.media = 'all';
-                  });
-                }
-                if (typeof window !== 'undefined') {
-                  requestAnimationFrame(activate);
-                  window.addEventListener('DOMContentLoaded', activate);
-                }
-              })();
-            `,
-          }}
-        />
-        <noscript>
-          <link rel="stylesheet" href="/assets/css/font-awesome.min.css" />
-          <link rel="stylesheet" href="/assets/css/slick.css" />
-          <link rel="stylesheet" href="/assets/css/mobile-menu.css" />
-        </noscript>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
