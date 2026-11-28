@@ -100,7 +100,7 @@ export default function RootLayout({
           fetchPriority="high"
         />
         <link rel="stylesheet" href="/assets/css/bootstrap.min.css" />
-        <link rel="stylesheet" href="/assets/css/style.min.css" />
+        <link rel="stylesheet" href="/assets/css/style.css" />
         <link href={themeConfig.fonts.googleFontUrl} rel="stylesheet" />
 
         {/* High performance: load non-critical icons and secondary widget styles without render blocking */}
