@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Lightbox from "yet-another-react-lightbox";
@@ -50,17 +50,37 @@ export default function ProductDetailsClient({
   const [zoomPos, setZoomPos] = useState({ x: 50, y: 50 });
   const [quantity, setQuantity] = useState(1);
   const [isImgLoaded, setIsImgLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  // Check if activeImage is logo or if image in DOM has completed loading
+  const isLogo =
+    activeImage === assetsConfig.logo ||
+    activeImage === "/assets/images/logo/3uqab-perfume-logo.png";
+  const isLoadedOrComplete =
+    isImgLoaded ||
+    isLogo ||
+    (typeof window !== "undefined" &&
+      imgRef.current !== null &&
+      imgRef.current.complete &&
+      imgRef.current.naturalWidth > 0);
 
   useEffect(() => {
-    setIsImgLoaded(false);
-  }, [activeImage]);
+    if (isLogo) {
+      setIsImgLoaded(true);
+    } else if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
+      setIsImgLoaded(true);
+    } else {
+      setIsImgLoaded(false);
+    }
+  }, [activeImage, isLogo]);
 
-  // Sync state when product changes
+  // Sync state when product changes or when dynamic sizeImages load
   useEffect(() => {
     const defSize = getDefaultProductSize(product);
     setSelectedSize(defSize);
-    setActiveImage(getProductPhotoForSize(product, defSize) || assetsConfig.logo);
-  }, [product.id, product.slug]);
+    const photo = getProductPhotoForSize(product, defSize);
+    setActiveImage(photo || assetsConfig.logo);
+  }, [product.id, product.slug, JSON.stringify(product.sizeImages)]);
 
   // Compute thumbnail list for the product gallery
   const thumbnails = useMemo(() => {
@@ -104,13 +124,28 @@ export default function ProductDetailsClient({
   const handleSelectSize = (sz: string) => {
     setSelectedSize(sz);
     const photo = getProductPhotoForSize(product, sz);
-    setActiveImage(photo || assetsConfig.logo);
+    const nextImg = photo || assetsConfig.logo;
+    setActiveImage(nextImg);
+    if (nextImg === assetsConfig.logo || nextImg === "/assets/images/logo/3uqab-perfume-logo.png") {
+      setIsImgLoaded(true);
+    } else if (imgRef.current && imgRef.current.src.includes(nextImg) && imgRef.current.complete) {
+      setIsImgLoaded(true);
+    } else {
+      setIsImgLoaded(false);
+    }
   };
 
   const handleSelectThumbnail = (thumb: { url: string; size?: string }) => {
     setActiveImage(thumb.url);
     if (thumb.size && product.sizes.includes(thumb.size)) {
       setSelectedSize(thumb.size);
+    }
+    if (thumb.url === assetsConfig.logo || thumb.url === "/assets/images/logo/3uqab-perfume-logo.png") {
+      setIsImgLoaded(true);
+    } else if (imgRef.current && imgRef.current.src.includes(thumb.url) && imgRef.current.complete) {
+      setIsImgLoaded(true);
+    } else {
+      setIsImgLoaded(false);
     }
   };
 
@@ -246,8 +281,8 @@ export default function ProductDetailsClient({
                         justifyContent: "center",
                         padding: "30px",
                         background: "#ffffff",
-                        opacity: isImgLoaded ? 0 : 1,
-                        transition: "opacity 0.4s ease-in-out",
+                        opacity: isLoadedOrComplete ? 0 : 1,
+                        transition: "opacity 0.35s ease-in-out",
                         pointerEvents: "none",
                         zIndex: 1,
                       }}
@@ -264,6 +299,7 @@ export default function ProductDetailsClient({
                       />
                     </div>
                     <img
+                      ref={imgRef}
                       id="img_zoom"
                       src={activeImage || assetsConfig.logo}
                       alt={product.name}
@@ -281,10 +317,10 @@ export default function ProductDetailsClient({
                         transform: isZoomed ? "scale(2.2)" : "scale(1)",
                         transition: isZoomed
                           ? "transform 0.08s ease-out"
-                          : "transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease-in-out",
+                          : "transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease-in-out",
                         willChange: "transform, transform-origin",
                         userSelect: "none",
-                        opacity: isOutOfStock ? 0.88 : (isImgLoaded ? 1 : 0),
+                        opacity: isOutOfStock ? 0.88 : (isLoadedOrComplete ? 1 : 0),
                         position: "relative",
                         zIndex: 2,
                       }}

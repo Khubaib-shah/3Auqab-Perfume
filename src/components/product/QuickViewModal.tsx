@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
@@ -30,10 +30,28 @@ export default function QuickViewModal() {
   const [selectedSize, setSelectedSize] = useState<string>(DEFAULT_PRODUCT_SIZE);
   const [quantity, setQuantity] = useState<number>(1);
   const [isImgLoaded, setIsImgLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  const isLogo =
+    activeImage === assetsConfig.logo ||
+    activeImage === "/assets/images/logo/3uqab-perfume-logo.png";
+  const isLoadedOrComplete =
+    isImgLoaded ||
+    isLogo ||
+    (typeof window !== "undefined" &&
+      imgRef.current !== null &&
+      imgRef.current.complete &&
+      imgRef.current.naturalWidth > 0);
 
   useEffect(() => {
-    setIsImgLoaded(false);
-  }, [activeImage]);
+    if (isLogo) {
+      setIsImgLoaded(true);
+    } else if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
+      setIsImgLoaded(true);
+    } else {
+      setIsImgLoaded(false);
+    }
+  }, [activeImage, isLogo]);
 
   useEffect(() => {
     if (quickViewProduct) {
@@ -211,8 +229,8 @@ export default function QuickViewModal() {
                     justifyContent: "center",
                     padding: "24px",
                     background: "#ffffff",
-                    opacity: isImgLoaded ? 0 : 1,
-                    transition: "opacity 0.4s ease-in-out",
+                    opacity: isLoadedOrComplete ? 0 : 1,
+                    transition: "opacity 0.35s ease-in-out",
                     pointerEvents: "none",
                     zIndex: 1,
                   }}
@@ -229,18 +247,20 @@ export default function QuickViewModal() {
                   />
                 </div>
                 <img
+                  ref={imgRef}
                   src={activeImage || quickViewProduct.image || assetsConfig.logo}
                   alt={quickViewProduct.name}
                   onLoad={() => setIsImgLoaded(true)}
                   onError={(e) => {
                     (e.currentTarget as HTMLImageElement).src = assetsConfig.logo;
+                    setIsImgLoaded(true);
                   }}
                   style={{
                     width: "100%",
                     height: "100%",
                     objectFit: "contain",
-                    opacity: isOutOfStock ? 0.88 : (isImgLoaded ? 1 : 0),
-                    transition: "opacity 0.4s ease-in-out",
+                    opacity: isOutOfStock ? 0.88 : (isLoadedOrComplete ? 1 : 0),
+                    transition: "opacity 0.35s ease-in-out",
                     position: "relative",
                     zIndex: 2,
                   }}
