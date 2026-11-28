@@ -62,27 +62,32 @@ export default function ProductDetailsClient({
     const list: { url: string; size?: string; label?: string }[] = [];
     const seenUrls = new Set<string>();
 
-    // 1. Each bottle size variant image
+    // 1. Every bottle size variant has a dedicated thumbnail!
     (product.sizes || []).forEach((sz) => {
       const url = getProductPhotoForSize(product, sz);
-      if (url && !seenUrls.has(url)) {
+      list.push({ url, size: sz, label: `${sz} Bottle` });
+      if (url && url !== assetsConfig.logo && url !== "/assets/images/logo/3uqab-perfume-logo.png") {
         seenUrls.add(url);
-        list.push({ url, size: sz, label: `${sz} Bottle` });
       }
     });
 
     // 2. Extra gallery images
     (product.gallery || []).forEach((url, idx) => {
-      if (url && !seenUrls.has(url)) {
+      if (url && !seenUrls.has(url) && url !== assetsConfig.logo && url !== "/assets/images/logo/3uqab-perfume-logo.png") {
         seenUrls.add(url);
         list.push({ url, label: `Photo ${idx + 1}` });
       }
     });
 
     // 3. Fallback main image
-    if (product.image && !seenUrls.has(product.image)) {
+    if (
+      product.image &&
+      !seenUrls.has(product.image) &&
+      product.image !== assetsConfig.logo &&
+      product.image !== "/assets/images/logo/3uqab-perfume-logo.png"
+    ) {
       seenUrls.add(product.image);
-      list.unshift({ url: product.image, label: "Cover" });
+      list.push({ url: product.image, label: "Cover" });
     }
 
     if (list.length === 0) {
@@ -94,22 +99,13 @@ export default function ProductDetailsClient({
   const handleSelectSize = (sz: string) => {
     setSelectedSize(sz);
     const photo = getProductPhotoForSize(product, sz);
-    if (photo) {
-      setActiveImage(photo);
-    }
+    setActiveImage(photo || assetsConfig.logo);
   };
 
   const handleSelectThumbnail = (thumb: { url: string; size?: string }) => {
     setActiveImage(thumb.url);
     if (thumb.size && product.sizes.includes(thumb.size)) {
       setSelectedSize(thumb.size);
-    } else {
-      const matchingSize = Object.entries(product.sizeImages || {}).find(
-        ([_, u]) => u === thumb.url
-      )?.[0];
-      if (matchingSize) {
-        setSelectedSize(matchingSize);
-      }
     }
   };
 
@@ -290,7 +286,7 @@ export default function ProductDetailsClient({
                       }}
                     >
                       {thumbnails.map((thumb, idx) => {
-                        const isCurrent = activeImage === thumb.url;
+                        const isCurrent = thumb.size ? selectedSize === thumb.size : activeImage === thumb.url;
                         return (
                           <button
                             key={idx}

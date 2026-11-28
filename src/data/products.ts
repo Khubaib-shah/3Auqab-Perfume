@@ -92,14 +92,28 @@ export function getProductPhotoForSize(
 ): string {
   const fallback = "/assets/images/logo/3uqab-perfume-logo.png";
   if (!product) return fallback;
-  if (size && product.sizeImages && product.sizeImages[size]) {
-    return product.sizeImages[size];
-  }
-  if (size && product.sizes && product.gallery && product.gallery.length > 0) {
-    const sizeIdx = product.sizes.indexOf(size);
-    if (sizeIdx !== -1 && product.gallery[sizeIdx]) {
-      return product.gallery[sizeIdx];
+
+  if (size) {
+    if (product.sizeImages && product.sizeImages[size]) {
+      return product.sizeImages[size];
     }
+    // If product has dedicated sizeImages map configured, don't fall back to another bottle's image
+    if (product.sizeImages && Object.keys(product.sizeImages).length > 0) {
+      return fallback;
+    }
+    // Legacy products gallery support
+    if (product.sizes && product.gallery && product.gallery.length > 0) {
+      const sizeIdx = product.sizes.indexOf(size);
+      if (sizeIdx !== -1 && product.gallery[sizeIdx]) {
+        return product.gallery[sizeIdx];
+      }
+    }
+    return fallback;
   }
-  return product.gallery?.[0] || product.image || fallback;
+
+  const defSize = getDefaultProductSize(product);
+  if (product.sizeImages && product.sizeImages[defSize]) {
+    return product.sizeImages[defSize];
+  }
+  return product.image || product.gallery?.[0] || fallback;
 }

@@ -51,24 +51,32 @@ export default function QuickViewModal() {
 
     (quickViewProduct.sizes || []).forEach((sz) => {
       const url = getProductPhotoForSize(quickViewProduct, sz);
-      if (url && !seenUrls.has(url)) {
+      list.push({ url, size: sz, label: `${sz} Bottle View` });
+      if (url && url !== assetsConfig.logo && url !== "/assets/images/logo/3uqab-perfume-logo.png") {
         seenUrls.add(url);
-        list.push({ url, size: sz, label: `${sz} Bottle View` });
       }
     });
 
     (quickViewProduct.gallery || []).forEach((url, idx) => {
-      if (url && !seenUrls.has(url)) {
+      if (url && !seenUrls.has(url) && url !== assetsConfig.logo && url !== "/assets/images/logo/3uqab-perfume-logo.png") {
         seenUrls.add(url);
         list.push({ url, label: `View ${idx + 1}` });
       }
     });
 
-    if (quickViewProduct.image && !seenUrls.has(quickViewProduct.image)) {
+    if (
+      quickViewProduct.image &&
+      !seenUrls.has(quickViewProduct.image) &&
+      quickViewProduct.image !== assetsConfig.logo &&
+      quickViewProduct.image !== "/assets/images/logo/3uqab-perfume-logo.png"
+    ) {
       seenUrls.add(quickViewProduct.image);
-      list.unshift({ url: quickViewProduct.image, label: "Cover" });
+      list.push({ url: quickViewProduct.image, label: "Cover" });
     }
 
+    if (list.length === 0) {
+      list.push({ url: assetsConfig.logo, label: "3Uqab Perfume" });
+    }
     return list;
   }, [quickViewProduct]);
 
@@ -77,22 +85,13 @@ export default function QuickViewModal() {
   const handleSelectSize = (sz: string) => {
     setSelectedSize(sz);
     const targetImg = getProductPhotoForSize(quickViewProduct, sz);
-    if (targetImg) {
-      setActiveImage(targetImg);
-    }
+    setActiveImage(targetImg || assetsConfig.logo);
   };
 
   const handleSelectThumbnail = (thumb: { url: string; size?: string }) => {
     setActiveImage(thumb.url);
     if (thumb.size && quickViewProduct.sizes.includes(thumb.size)) {
       setSelectedSize(thumb.size);
-    } else {
-      const matchingSize = Object.entries(quickViewProduct.sizeImages || {}).find(
-        ([_, u]) => u === thumb.url
-      )?.[0];
-      if (matchingSize) {
-        setSelectedSize(matchingSize);
-      }
     }
   };
 
@@ -226,7 +225,7 @@ export default function QuickViewModal() {
                 }}
               >
                 {thumbnails.map((thumb, i) => {
-                  const isCurrent = activeImage === thumb.url;
+                  const isCurrent = thumb.size ? selectedSize === thumb.size : activeImage === thumb.url;
                   return (
                     <button
                       key={i}
