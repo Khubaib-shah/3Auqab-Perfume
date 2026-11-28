@@ -383,6 +383,7 @@ export default function Header() {
                       fontSize: "16px",
                     }}
                     title="Remove item"
+                    aria-label="Remove item from shopping bag"
                   >
                     <i className="fa fa-trash-o"></i>
                   </button>
@@ -563,11 +564,12 @@ export default function Header() {
                             onClick={() => setSearchQuery("")}
                             className="btn-search-clear-inline"
                             title="Clear search"
+                            aria-label="Clear search input"
                           >
                             ×
                           </button>
                         )}
-                        <button className="btn-search" type="submit">
+                        <button className="btn-search" type="submit" aria-label="Search fragrances">
                           <span className="icon-search"></span>
                         </button>
                       </div>
@@ -666,6 +668,8 @@ export default function Header() {
                   <a
                     className="menu-bar mobile-navigation menu-toggle"
                     href="#menu"
+                    role="button"
+                    aria-label="Toggle navigation menu"
                     onClick={(e) => {
                       e.preventDefault();
                       setMobileMenuOpen(!mobileMenuOpen);
@@ -752,6 +756,7 @@ export default function Header() {
                           className="btn-search-clear-inline"
                           style={{ right: "75px" }}
                           title="Clear search"
+                          aria-label="Clear search input"
                         >
                           ×
                         </button>

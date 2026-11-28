@@ -99,13 +99,60 @@ export default function RootLayout({
           href="/assets/images/banners/3uqab-luxury-french-arabian-attar-hero-1.jpg"
           fetchPriority="high"
         />
-        <link href={themeConfig.fonts.googleFontUrl} rel="stylesheet" />
         <link rel="stylesheet" href="/assets/css/bootstrap.min.css" />
-        <link rel="stylesheet" href="/assets/css/font-awesome.min.css" />
-        <link rel="stylesheet" href="/assets/css/slick.css" />
-        <link rel="stylesheet" href="/assets/css/mobile-menu.css" />
-        <link rel="stylesheet" href="/assets/fonts/flaticon/flaticon.css" />
         <link rel="stylesheet" href="/assets/css/style.css" />
+        <link href={themeConfig.fonts.googleFontUrl} rel="stylesheet" />
+
+        {/* High performance: load non-critical icons and secondary widget styles without render blocking */}
+        <link
+          rel="stylesheet"
+          href="/assets/css/font-awesome.min.css"
+          media="print"
+          id="css-fa"
+        />
+        <link
+          rel="stylesheet"
+          href="/assets/css/slick.css"
+          media="print"
+          id="css-slick"
+        />
+        <link
+          rel="stylesheet"
+          href="/assets/css/mobile-menu.css"
+          media="print"
+          id="css-mobile-menu"
+        />
+        <link
+          rel="stylesheet"
+          href="/assets/fonts/flaticon/flaticon.css"
+          media="print"
+          id="css-flaticon"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                var ids = ['css-fa', 'css-slick', 'css-mobile-menu', 'css-flaticon'];
+                function activate() {
+                  ids.forEach(function(id) {
+                    var el = document.getElementById(id);
+                    if (el) el.media = 'all';
+                  });
+                }
+                if (typeof window !== 'undefined') {
+                  requestAnimationFrame(activate);
+                  window.addEventListener('DOMContentLoaded', activate);
+                }
+              })();
+            `,
+          }}
+        />
+        <noscript>
+          <link rel="stylesheet" href="/assets/css/font-awesome.min.css" />
+          <link rel="stylesheet" href="/assets/css/slick.css" />
+          <link rel="stylesheet" href="/assets/css/mobile-menu.css" />
+          <link rel="stylesheet" href="/assets/fonts/flaticon/flaticon.css" />
+        </noscript>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}

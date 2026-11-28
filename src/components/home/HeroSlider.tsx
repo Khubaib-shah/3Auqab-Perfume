@@ -49,11 +49,12 @@ function HeroSliderComponent({ slides }: HeroSliderProps) {
           dragStartX.current = null;
         }}
       >
-        <span
+        <button
+          type="button"
           className="fa fa-angle-left slick-arrow"
           onClick={handlePrev}
-          style={{ zIndex: 7 }}
-          title="Previous slide"
+          style={{ zIndex: 7, border: "none", background: "transparent", cursor: "pointer" }}
+          aria-label="Previous slide"
         />
 
         <div className="slick-list">
@@ -74,18 +75,30 @@ function HeroSliderComponent({ slides }: HeroSliderProps) {
                 >
                   <div
                     className="slider-inner equal-element"
-                    style={
-                      slide.bgImage
-                        ? {
-                            backgroundImage: `url(${slide.bgImage})`,
-                            backgroundSize: "100% 100%",
-                            backgroundPosition: "center center",
-                            backgroundRepeat: "no-repeat",
-                          }
-                        : undefined
-                    }
+                    style={{
+                      position: "relative",
+                      overflow: "hidden",
+                    }}
                   >
-                    <div className="container">
+                    {slide.bgImage && (
+                      <img
+                        src={slide.bgImage}
+                        alt={`${slide.titleLine1 || "3Uqab"} ${slide.titleLine2 || "Luxury Fragrance"}`}
+                        loading={index === 0 ? "eager" : "lazy"}
+                        fetchPriority={index === 0 ? "high" : "auto"}
+                        decoding="async"
+                        style={{
+                          position: "absolute",
+                          inset: 0,
+                          width: "100%",
+                          height: "100%",
+                          objectFit: "cover",
+                          objectPosition: "center",
+                          zIndex: 0,
+                        }}
+                      />
+                    )}
+                    <div className="container" style={{ position: "relative", zIndex: 1 }}>
                       <div className="slider-infor">
                         <p className="title-small">{slide.subtitle}</p>
                         <h3 className="title-big">
@@ -123,11 +136,12 @@ function HeroSliderComponent({ slides }: HeroSliderProps) {
           </div>
         </div>
 
-        <span
+        <button
+          type="button"
           className="fa fa-angle-right slick-arrow"
           onClick={handleNext}
-          style={{ zIndex: 7 }}
-          title="Next slide"
+          style={{ zIndex: 7, border: "none", background: "transparent", cursor: "pointer" }}
+          aria-label="Next slide"
         />
 
         {slides.length > 1 && (
@@ -138,7 +152,9 @@ function HeroSliderComponent({ slides }: HeroSliderProps) {
                 className={activeSlide === idx ? "slick-active" : ""}
                 onClick={() => setActiveSlide(idx)}
               >
-                <button type="button">{idx + 1}</button>
+                <button type="button" aria-label={`Go to slide ${idx + 1}`}>
+                  {idx + 1}
+                </button>
               </li>
             ))}
           </ul>

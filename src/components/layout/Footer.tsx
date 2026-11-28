@@ -247,7 +247,13 @@ export default function Footer() {
 
           {/* 3. Search */}
           <div className="footer-device-mobile-item device-search">
-            <a href="#search" onClick={handleSearchClick} title="Search Fragrances">
+            <a
+              href="#search"
+              onClick={handleSearchClick}
+              role="button"
+              aria-label="Open search dialog"
+              title="Search Fragrances"
+            >
               <span className="icon">
                 <i className="fa fa-search" aria-hidden="true"></i>
               </span>

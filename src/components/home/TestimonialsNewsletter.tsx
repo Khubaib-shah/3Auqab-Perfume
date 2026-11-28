@@ -86,7 +86,9 @@ function TestimonialsNewsletterComponent({
                           }
                           onClick={() => setActiveTestimonial(idx)}
                         >
-                          <button type="button">{idx + 1}</button>
+                          <button type="button" aria-label={`Go to testimonial ${idx + 1}`}>
+                            {idx + 1}
+                          </button>
                         </li>
                       ))}
                     </ul>
@@ -116,12 +118,14 @@ function TestimonialsNewsletterComponent({
                   value={newsletterEmail}
                   onChange={(e) => setNewsletterEmail(e.target.value)}
                   placeholder="Your email here..."
+                  aria-label="Email address for fragrance newsletter"
                   required
                 />
                 <button
                   type="submit"
                   disabled={isSubmitting}
                   className="button btn-submit submit-newsletter"
+                  aria-label="Subscribe to newsletter"
                 >
                   {isSubmitting ? "..." : "Submit"}
                 </button>

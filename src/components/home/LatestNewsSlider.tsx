@@ -44,10 +44,12 @@ function LatestNewsSliderComponent({ posts }: LatestNewsSliderProps) {
         <h3 className="custommenu-title-blog">Our Latest News</h3>
         <div className="app-blog style2">
           <div className="owl-slick equal-container nav-center slick-slider">
-            <span
+            <button
+              type="button"
               className="fa fa-angle-left slick-arrow"
               onClick={handleBlogPrev}
-              title="Previous posts"
+              style={{ border: "none", background: "transparent", cursor: "pointer" }}
+              aria-label="Previous blog articles"
             />
 
             <div className="slick-list">
@@ -129,10 +131,12 @@ function LatestNewsSliderComponent({ posts }: LatestNewsSliderProps) {
               </div>
             </div>
 
-            <span
+            <button
+              type="button"
               className="fa fa-angle-right slick-arrow"
               onClick={handleBlogNext}
-              title="Next posts"
+              style={{ border: "none", background: "transparent", cursor: "pointer" }}
+              aria-label="Next blog articles"
             />
 
             {maxBlogSlide > 0 && (
@@ -143,7 +147,9 @@ function LatestNewsSliderComponent({ posts }: LatestNewsSliderProps) {
                     className={clampedBlogSlide === idx ? "slick-active" : ""}
                     onClick={() => setBlogSlide(idx)}
                   >
-                    <button type="button">{idx + 1}</button>
+                    <button type="button" aria-label={`Go to news page ${idx + 1}`}>
+                      {idx + 1}
+                    </button>
                   </li>
                 ))}
               </ul>
