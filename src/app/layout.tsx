@@ -46,10 +46,20 @@ export default function RootLayout({
 }>) {
   const orgJsonLd = {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": "Store",
     name: siteConfig.name,
     alternateName: brandConfig.seo.alternateNames,
     url: siteConfig.url,
+    logo: `${siteConfig.url}/assets/images/logo/3uqab-perfume-logo.png`,
+    image: `${siteConfig.url}/assets/images/logo/3uqab-perfume-logo.png`,
+    description: siteConfig.description,
+    priceRange: "₨₨",
+    currenciesAccepted: "PKR",
+    paymentAccepted: "Cash on Delivery, Bank Transfer",
+    areaServed: {
+      "@type": "Country",
+      name: "Pakistan",
+    },
     sameAs: [siteConfig.socials.facebook],
     address: {
       "@type": "PostalAddress",
@@ -59,11 +69,18 @@ export default function RootLayout({
       postalCode: siteConfig.contact.postalCode,
       addressCountry: siteConfig.contact.addressCountry,
     },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: siteConfig.contact.coordinates.latitude,
+      longitude: siteConfig.contact.coordinates.longitude,
+    },
     contactPoint: {
       "@type": "ContactPoint",
       telephone: siteConfig.contact.phone,
       contactType: "customer service",
       email: siteConfig.contact.email,
+      areaServed: "PK",
+      availableLanguage: ["English", "Urdu"],
     },
   };
 

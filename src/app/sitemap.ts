@@ -35,7 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.9,
   }));
 
-  const blogPages = db.blogs
+  const blogPages = (db.blogs || [])
     .filter((post) => post.isPublished !== false)
     .map((post) => ({
       url: `${baseUrl}/blog/${post.slug}`,

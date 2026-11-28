@@ -44,8 +44,9 @@ export const siteConfig = {
   categories: [] as { name: string; slug: string }[],
   popularTags: [
     "3Uqab",
-    "Eau de Parfum",
-    "Arabian Oud",
+    "Long Lasting Perfumes",
+    "Pure Oud & Attar",
+    "Karachi Perfumes",
     "Amber & Musk",
     "Rose & Oud",
     "Unisex Scents",
