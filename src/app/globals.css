@@ -4095,11 +4095,17 @@ body {
   content: "\f290" !important;
   font-family: 'FontAwesome' !important;
 }
+.product-item .product-top .flash,
+.flash {
+  background-color: var(--color-primary) !important;
+  color: #ffffff !important;
+}
 .flash .onnew {
-  background-color: #8c6f49 !important;
+  background-color: transparent !important;
   color: #ffffff !important;
 }
 .flash .onnew .text {
+  background-color: transparent !important;
   color: #ffffff !important;
   font-weight: 600;
 }
