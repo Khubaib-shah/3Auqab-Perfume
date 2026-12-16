@@ -3005,7 +3005,7 @@ body {
     top: 50% !important;
     bottom: auto !important;
     left: auto !important;
-    right: 8px !important;
+    right: 6px !important;
     transform: translateY(-50%) !important;
     margin: 0 !important;
     opacity: 1 !important;
@@ -3017,14 +3017,14 @@ body {
     justify-content: center !important;
     flex-wrap: nowrap !important;
     background-color: rgba(171, 142, 102, 0.94) !important;
-    border-radius: 26px !important;
-    padding: 6px 4px !important;
+    border-radius: 18px !important;
+    padding: 4px 3px !important;
     width: auto !important;
     min-width: 0 !important;
     height: auto !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22) !important;
-    z-index: 5 !important;
-    gap: 4px !important;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2) !important;
+    z-index: 12 !important;
+    gap: 2px !important;
   }
 
   .product-item .thumb-group .quick-wiew-button,
@@ -3032,9 +3032,9 @@ body {
   .product-item .thumb-group .loop-form-add-to-cart,
   .product-item .thumb-group .yith-wcwl-add-button,
   .product-item .thumb-group .yith-wcwl-add-to-wishlist>div {
-    width: 36px !important;
-    height: 36px !important;
-    line-height: 36px !important;
+    width: 28px !important;
+    height: 28px !important;
+    line-height: 28px !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -3045,15 +3045,15 @@ body {
 
   .product-item .thumb-group a,
   .product-item .thumb-group button {
-    width: 36px !important;
-    height: 36px !important;
+    width: 28px !important;
+    height: 28px !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
     color: #ffffff !important;
     background: transparent !important;
     border: none !important;
-    font-size: 16px !important;
+    font-size: 14px !important;
     padding: 0 !important;
     margin: 0 !important;
     transform: none !important;
@@ -3067,9 +3067,14 @@ body {
   }
 
   .product-item .thumb-group i {
-    font-size: 16px !important;
+    font-size: 14px !important;
     color: #ffffff !important;
     line-height: 1 !important;
+  }
+
+  .product-item .thumb-group svg {
+    width: 14px !important;
+    height: 14px !important;
   }
 
   .product-item .thumb-group .yith-wcwl-add-to-wishlist.active a i,
@@ -4134,6 +4139,19 @@ body {
   border: 0 !important;
 }
 
+/* Ensure "New" badge always sits cleanly above product images across all cards */
+.product-item .product-inner {
+  position: relative;
+}
+
+.product-item .product-top {
+  position: absolute !important;
+  top: 10px !important;
+  left: 10px !important;
+  z-index: 15 !important;
+  pointer-events: none;
+}
+
 /* Mobile 2-Column Product Grid Polish */
 @media (max-width: 575px) {
   .list-products.product-grid {
@@ -4161,6 +4179,7 @@ body {
   .list-products.product-grid > .product-item.col-ts-6 .product-top {
     top: 8px !important;
     left: 8px !important;
+    z-index: 15 !important;
   }
 
   .list-products.product-grid > .product-item.col-ts-6 .flash .onnew {
@@ -4178,8 +4197,6 @@ body {
   }
 
   .list-products.product-grid > .product-item.col-ts-6 .thumb-group {
-    transform: scale(0.82);
-    transform-origin: right center;
     right: 4px !important;
   }
 
