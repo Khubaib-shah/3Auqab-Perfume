@@ -589,7 +589,7 @@ export default function ShopClient() {
                       key={product.id}
                       product={product}
                       asListItem={true}
-                      className="product-item col-lg-4 col-md-6 col-sm-6 col-xs-6 col-ts-12 style-1"
+                      className="product-item col-lg-4 col-md-6 col-sm-6 col-xs-6 col-ts-6 style-1"
                     />
                   ))}
                 </ul>

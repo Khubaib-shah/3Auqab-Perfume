@@ -23,10 +23,7 @@ function WeeklyFeaturedSliderComponent({ products }: WeeklyFeaturedSliderProps) 
   useEffect(() => {
     const updatePerView = () => {
       const w = window.innerWidth;
-      if (w < 768) {
-        setWeeklyPerView(1);
-        setWeeklyStepPercent(68);
-      } else if (w < 992) {
+      if (w < 992) {
         setWeeklyPerView(2);
         setWeeklyStepPercent(50);
       } else {

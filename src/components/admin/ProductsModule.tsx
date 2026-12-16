@@ -4,6 +4,7 @@ import React, { useState, useMemo } from "react";
 import toast from "react-hot-toast";
 import { useAdminStore } from "@/store/useAdminStore";
 import { AdminProduct } from "@/data/initialStoreSeed";
+import { DEFAULT_SIZE_OLD_PRICES } from "@/data/products";
 import { businessConfig, siteConfig, assetsConfig } from "@/config";
 import { generateSlug } from "@/lib/slug";
 import ImageUploadField from "./ImageUploadField";
@@ -24,11 +25,14 @@ export default function ProductsModule() {
   const [isSlugManual, setIsSlugManual] = useState(false);
   const [sku, setSku] = useState("");
   const [category, setCategory] = useState("Unisex Collection");
-  const [oldPrice, setOldPrice] = useState<number>(750);
   const [size15Price, setSize15Price] = useState<number>(600);
   const [size30Price, setSize30Price] = useState<number>(1200);
   const [size50Price, setSize50Price] = useState<number>(2000);
   const [size100Price, setSize100Price] = useState<number>(4000);
+  const [size15OldPrice, setSize15OldPrice] = useState<string>("750");
+  const [size30OldPrice, setSize30OldPrice] = useState<string>("1500");
+  const [size50OldPrice, setSize50OldPrice] = useState<string>("2500");
+  const [size100OldPrice, setSize100OldPrice] = useState<string>("5000");
   const [size15Image, setSize15Image] = useState("");
   const [size30Image, setSize30Image] = useState("");
   const [size50Image, setSize50Image] = useState("");
@@ -70,11 +74,14 @@ export default function ProductsModule() {
     setIsSlugManual(false);
     setSku(`3UQ-${String(products.length + 1).padStart(2, "0")}-EDP`);
     setCategory(categories[0]?.name || "Unisex Collection");
-    setOldPrice(750);
     setSize15Price(600);
     setSize30Price(1200);
     setSize50Price(2000);
     setSize100Price(4000);
+    setSize15OldPrice("750");
+    setSize30OldPrice("1500");
+    setSize50OldPrice("2500");
+    setSize100OldPrice("5000");
     setSize15Image("");
     setSize30Image("");
     setSize50Image("");
@@ -97,15 +104,32 @@ export default function ProductsModule() {
   const openEditModal = (prod: AdminProduct) => {
     setEditingId(prod.id);
     setName(prod.name);
-    setSlug(prod.slug);
-    setIsSlugManual(true);
+    const autoSlug = generateSlug(prod.name);
+    setSlug(prod.slug || autoSlug);
+    setIsSlugManual(Boolean(prod.slug && prod.slug !== autoSlug));
     setSku(prod.sku);
     setCategory(prod.category);
-    setOldPrice(prod.oldPrice || 0);
-    setSize15Price(prod.sizePrices?.["15ml"] ?? prod.price ?? 600);
-    setSize30Price(prod.sizePrices?.["30ml"] ?? 1200);
-    setSize50Price(prod.sizePrices?.["50ml"] ?? 2000);
-    setSize100Price(prod.sizePrices?.["100ml"] ?? 4000);
+    const p15 = prod.sizePrices?.["15ml"] ?? prod.price ?? 600;
+    const p30 = prod.sizePrices?.["30ml"] ?? 1200;
+    const p50 = prod.sizePrices?.["50ml"] ?? 2000;
+    const p100 = prod.sizePrices?.["100ml"] ?? 4000;
+    setSize15Price(p15);
+    setSize30Price(p30);
+    setSize50Price(p50);
+    setSize100Price(p100);
+
+    const resolveOldInput = (sz: string, currentP: number) => {
+      if (prod.sizeOldPrices !== undefined) {
+        const val = prod.sizeOldPrices[sz];
+        return val && val > 0 ? String(val) : "";
+      }
+      const fallback = DEFAULT_SIZE_OLD_PRICES[sz];
+      return fallback && fallback > currentP ? String(fallback) : "";
+    };
+    setSize15OldPrice(resolveOldInput("15ml", p15));
+    setSize30OldPrice(resolveOldInput("30ml", p30));
+    setSize50OldPrice(resolveOldInput("50ml", p50));
+    setSize100OldPrice(resolveOldInput("100ml", p100));
     setSize15Image(prod.sizeImages?.["15ml"] || prod.gallery?.[0] || "");
     setSize30Image(prod.sizeImages?.["30ml"] || prod.gallery?.[1] || "");
     setSize50Image(prod.sizeImages?.["50ml"] || prod.image || prod.gallery?.[2] || "");
@@ -134,12 +158,7 @@ export default function ProductsModule() {
       return;
     }
 
-    const generatedSlug =
-      slug.trim() ||
-      name
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/(^-|-$)/g, "");
+    const generatedSlug = slug.trim() ? generateSlug(slug) : generateSlug(name);
 
     const activeSizes = ["15ml", "30ml", "50ml", "100ml"];
     const sizePricesMap: Record<string, number> = {
@@ -148,6 +167,12 @@ export default function ProductsModule() {
       "50ml": Number(size50Price) || 2000,
       "100ml": Number(size100Price) || 4000,
     };
+
+    const sizeOldPricesMap: Record<string, number> = {};
+    if (Number(size15OldPrice) > 0) sizeOldPricesMap["15ml"] = Number(size15OldPrice);
+    if (Number(size30OldPrice) > 0) sizeOldPricesMap["30ml"] = Number(size30OldPrice);
+    if (Number(size50OldPrice) > 0) sizeOldPricesMap["50ml"] = Number(size50OldPrice);
+    if (Number(size100OldPrice) > 0) sizeOldPricesMap["100ml"] = Number(size100OldPrice);
 
     const sizeImagesMap: Record<string, string> = {};
     if (size15Image.trim()) sizeImagesMap["15ml"] = size15Image.trim();
@@ -186,7 +211,7 @@ export default function ProductsModule() {
       category,
       defaultSize,
       price: sizePricesMap[defaultSize] || Number(size50Price) || 2000,
-      oldPrice: Number(oldPrice) > 0 ? Number(oldPrice) : undefined,
+      oldPrice: sizeOldPricesMap[defaultSize] || undefined,
       rating: Number(rating) || 5,
       reviewsCount: Number(reviewsCount) || 12,
       isNew,
@@ -213,6 +238,7 @@ export default function ProductsModule() {
       },
       sizes: activeSizes,
       sizePrices: sizePricesMap,
+      sizeOldPrices: sizeOldPricesMap,
       sizeImages: sizeImagesMap,
       bottleFinishes: [],
     };
@@ -486,7 +512,32 @@ export default function ProductsModule() {
                   />
                 </div>
                 <div className="admin-form-group">
-                  <label className="admin-label">URL Slug (Optional)</label>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "6px" }}>
+                    <label className="admin-label" style={{ marginBottom: 0 }}>
+                      URL Slug {isSlugManual ? "(Custom)" : "(Auto)"}
+                    </label>
+                    {isSlugManual && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsSlugManual(false);
+                          setSlug(generateSlug(name));
+                        }}
+                        style={{
+                          background: "none",
+                          border: "none",
+                          padding: 0,
+                          fontSize: "11px",
+                          fontWeight: 600,
+                          color: "var(--color-primary, #ab8e66)",
+                          cursor: "pointer",
+                          textDecoration: "underline",
+                        }}
+                      >
+                        Reset to Auto
+                      </button>
+                    )}
+                  </div>
                   <input
                     type="text"
                     className="admin-input"
@@ -623,18 +674,33 @@ export default function ProductsModule() {
                         {defaultSize === "15ml" ? "DEFAULT" : "Set Default"}
                       </button>
                     </div>
-                    <div className="admin-form-group" style={{ marginBottom: 0 }}>
-                      <label className="admin-label" style={{ fontSize: "10px", color: "#555", marginBottom: "3px" }}>
-                        Price ({settings.currency}) *
-                      </label>
-                      <input
-                        type="number"
-                        className="admin-input"
-                        style={{ padding: "5px 8px", fontSize: "12px", height: "32px" }}
-                        required
-                        value={size15Price}
-                        onChange={(e) => setSize15Price(Number(e.target.value))}
-                      />
+                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6px" }}>
+                      <div className="admin-form-group" style={{ marginBottom: 0 }}>
+                        <label className="admin-label" style={{ fontSize: "9.5px", color: "#64748b", marginBottom: "3px", whiteSpace: "nowrap" }}>
+                          Original ({settings.currency})
+                        </label>
+                        <input
+                          type="number"
+                          className="admin-input"
+                          style={{ padding: "5px 6px", fontSize: "11.5px", height: "32px" }}
+                          value={size15OldPrice}
+                          onChange={(e) => setSize15OldPrice(e.target.value)}
+                          placeholder="e.g. 750"
+                        />
+                      </div>
+                      <div className="admin-form-group" style={{ marginBottom: 0 }}>
+                        <label className="admin-label" style={{ fontSize: "9.5px", color: "#1e293b", marginBottom: "3px", whiteSpace: "nowrap" }}>
+                          Discounted ({settings.currency}) *
+                        </label>
+                        <input
+                          type="number"
+                          className="admin-input"
+                          style={{ padding: "5px 6px", fontSize: "11.5px", height: "32px" }}
+                          required
+                          value={size15Price}
+                          onChange={(e) => setSize15Price(Number(e.target.value))}
+                        />
+                      </div>
                     </div>
                     <ImageUploadField
                       label="Image"
@@ -686,18 +752,33 @@ export default function ProductsModule() {
                         {defaultSize === "30ml" ? "DEFAULT" : "Set Default"}
                       </button>
                     </div>
-                    <div className="admin-form-group" style={{ marginBottom: 0 }}>
-                      <label className="admin-label" style={{ fontSize: "10px", color: "#555", marginBottom: "3px" }}>
-                        Price ({settings.currency}) *
-                      </label>
-                      <input
-                        type="number"
-                        className="admin-input"
-                        style={{ padding: "5px 8px", fontSize: "12px", height: "32px" }}
-                        required
-                        value={size30Price}
-                        onChange={(e) => setSize30Price(Number(e.target.value))}
-                      />
+                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6px" }}>
+                      <div className="admin-form-group" style={{ marginBottom: 0 }}>
+                        <label className="admin-label" style={{ fontSize: "9.5px", color: "#64748b", marginBottom: "3px", whiteSpace: "nowrap" }}>
+                          Original ({settings.currency})
+                        </label>
+                        <input
+                          type="number"
+                          className="admin-input"
+                          style={{ padding: "5px 6px", fontSize: "11.5px", height: "32px" }}
+                          value={size30OldPrice}
+                          onChange={(e) => setSize30OldPrice(e.target.value)}
+                          placeholder="e.g. 1500"
+                        />
+                      </div>
+                      <div className="admin-form-group" style={{ marginBottom: 0 }}>
+                        <label className="admin-label" style={{ fontSize: "9.5px", color: "#1e293b", marginBottom: "3px", whiteSpace: "nowrap" }}>
+                          Discounted ({settings.currency}) *
+                        </label>
+                        <input
+                          type="number"
+                          className="admin-input"
+                          style={{ padding: "5px 6px", fontSize: "11.5px", height: "32px" }}
+                          required
+                          value={size30Price}
+                          onChange={(e) => setSize30Price(Number(e.target.value))}
+                        />
+                      </div>
                     </div>
                     <ImageUploadField
                       label="Image"
@@ -749,18 +830,33 @@ export default function ProductsModule() {
                         {defaultSize === "50ml" ? "DEFAULT" : "Set Default"}
                       </button>
                     </div>
-                    <div className="admin-form-group" style={{ marginBottom: 0 }}>
-                      <label className="admin-label" style={{ fontSize: "10px", color: "#555", marginBottom: "3px" }}>
-                        Price ({settings.currency}) *
-                      </label>
-                      <input
-                        type="number"
-                        className="admin-input"
-                        style={{ padding: "5px 8px", fontSize: "12px", height: "32px" }}
-                        required
-                        value={size50Price}
-                        onChange={(e) => setSize50Price(Number(e.target.value))}
-                      />
+                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6px" }}>
+                      <div className="admin-form-group" style={{ marginBottom: 0 }}>
+                        <label className="admin-label" style={{ fontSize: "9.5px", color: "#64748b", marginBottom: "3px", whiteSpace: "nowrap" }}>
+                          Original ({settings.currency})
+                        </label>
+                        <input
+                          type="number"
+                          className="admin-input"
+                          style={{ padding: "5px 6px", fontSize: "11.5px", height: "32px" }}
+                          value={size50OldPrice}
+                          onChange={(e) => setSize50OldPrice(e.target.value)}
+                          placeholder="e.g. 2500"
+                        />
+                      </div>
+                      <div className="admin-form-group" style={{ marginBottom: 0 }}>
+                        <label className="admin-label" style={{ fontSize: "9.5px", color: "#1e293b", marginBottom: "3px", whiteSpace: "nowrap" }}>
+                          Discounted ({settings.currency}) *
+                        </label>
+                        <input
+                          type="number"
+                          className="admin-input"
+                          style={{ padding: "5px 6px", fontSize: "11.5px", height: "32px" }}
+                          required
+                          value={size50Price}
+                          onChange={(e) => setSize50Price(Number(e.target.value))}
+                        />
+                      </div>
                     </div>
                     <ImageUploadField
                       label="Image"
@@ -812,18 +908,33 @@ export default function ProductsModule() {
                         {defaultSize === "100ml" ? "DEFAULT" : "Set Default"}
                       </button>
                     </div>
-                    <div className="admin-form-group" style={{ marginBottom: 0 }}>
-                      <label className="admin-label" style={{ fontSize: "10px", color: "#555", marginBottom: "3px" }}>
-                        Price ({settings.currency}) *
-                      </label>
-                      <input
-                        type="number"
-                        className="admin-input"
-                        style={{ padding: "5px 8px", fontSize: "12px", height: "32px" }}
-                        required
-                        value={size100Price}
-                        onChange={(e) => setSize100Price(Number(e.target.value))}
-                      />
+                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6px" }}>
+                      <div className="admin-form-group" style={{ marginBottom: 0 }}>
+                        <label className="admin-label" style={{ fontSize: "9.5px", color: "#64748b", marginBottom: "3px", whiteSpace: "nowrap" }}>
+                          Original ({settings.currency})
+                        </label>
+                        <input
+                          type="number"
+                          className="admin-input"
+                          style={{ padding: "5px 6px", fontSize: "11.5px", height: "32px" }}
+                          value={size100OldPrice}
+                          onChange={(e) => setSize100OldPrice(e.target.value)}
+                          placeholder="e.g. 5000"
+                        />
+                      </div>
+                      <div className="admin-form-group" style={{ marginBottom: 0 }}>
+                        <label className="admin-label" style={{ fontSize: "9.5px", color: "#1e293b", marginBottom: "3px", whiteSpace: "nowrap" }}>
+                          Discounted ({settings.currency}) *
+                        </label>
+                        <input
+                          type="number"
+                          className="admin-input"
+                          style={{ padding: "5px 6px", fontSize: "11.5px", height: "32px" }}
+                          required
+                          value={size100Price}
+                          onChange={(e) => setSize100Price(Number(e.target.value))}
+                        />
+                      </div>
                     </div>
                     <ImageUploadField
                       label="Image"
@@ -837,19 +948,7 @@ export default function ProductsModule() {
                 </div>
               </div>
 
-              <div className="admin-grid-3">
-                <div className="admin-form-group">
-                  <label className="admin-label">
-                    Old Price / Strike-through ({settings.currency})
-                  </label>
-                  <input
-                    type="number"
-                    className="admin-input"
-                    value={oldPrice}
-                    onChange={(e) => setOldPrice(Number(e.target.value))}
-                    placeholder="e.g. 750 (optional)"
-                  />
-                </div>
+              <div className="admin-grid-2">
                 <div className="admin-form-group">
                   <label className="admin-label">Rating (1 to 5)</label>
                   <input

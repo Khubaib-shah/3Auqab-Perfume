@@ -204,6 +204,10 @@ export async function readDbAsync(): Promise<DatabaseSchema> {
           full.description || []
         ),
         sizes: parseJsonField<string[]>(p.sizes, full.sizes || []),
+        sizePrices: full.sizePrices,
+        sizeOldPrices: full.sizeOldPrices,
+        sizeImages: full.sizeImages,
+        defaultSize: full.defaultSize,
         inStock: Boolean(p.in_stock),
         stockQuantity: Number(p.stock_quantity ?? full.stockQuantity ?? 0),
         isWeeklyFeatured: Boolean(p.is_weekly_featured),

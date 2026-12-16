@@ -452,7 +452,7 @@ export default function ProductDetailsClient({
                       margin: "14px 0",
                     }}
                   >
-                    {currentOldPrice && (
+                    {currentOldPrice && currentOldPrice > currentPrice && (
                       <del style={{ color: "#999", fontSize: "16px" }}>
                         {settings.currency} {currentOldPrice.toLocaleString()}
                       </del>

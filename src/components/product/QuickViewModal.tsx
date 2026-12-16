@@ -376,7 +376,7 @@ export default function QuickViewModal() {
                   margin: "12px 0",
                 }}
               >
-                {currentOldPrice && (
+                {currentOldPrice && currentOldPrice > currentPrice && (
                   <del style={{ color: "#999", fontSize: "15px" }}>
                     {siteConfig.currency} {currentOldPrice.toLocaleString()}
                   </del>

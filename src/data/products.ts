@@ -30,6 +30,7 @@ export interface Product {
   defaultSize?: string;
   bottleFinishes?: { label: string; className: string }[];
   sizePrices?: Record<string, number>;
+  sizeOldPrices?: Record<string, number>;
   sizeImages?: Record<string, string>;
 }
 
@@ -80,10 +81,30 @@ export function getProductOldPriceForSize(
   product: Product,
   size?: string
 ): number | undefined {
-  if (size && DEFAULT_SIZE_OLD_PRICES[size] !== undefined) {
+  const sellingPrice = getProductPriceForSize(product, size);
+
+  // If product has explicitly configured sizeOldPrices (from admin), always respect it
+  if (product.sizeOldPrices !== undefined) {
+    if (size && product.sizeOldPrices[size] !== undefined) {
+      const val = Number(product.sizeOldPrices[size]);
+      return val > 0 && val > sellingPrice ? val : undefined;
+    }
+    return undefined;
+  }
+
+  // Legacy fallback for older products without sizeOldPrices configured:
+  // Only return default strike-through price if it is genuinely higher than selling price
+  if (
+    size &&
+    DEFAULT_SIZE_OLD_PRICES[size] !== undefined &&
+    DEFAULT_SIZE_OLD_PRICES[size] > sellingPrice
+  ) {
     return DEFAULT_SIZE_OLD_PRICES[size];
   }
-  return product.oldPrice;
+  if (product.oldPrice && product.oldPrice > sellingPrice) {
+    return product.oldPrice;
+  }
+  return undefined;
 }
 
 export function getProductPhotoForSize(

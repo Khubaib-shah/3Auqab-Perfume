@@ -179,7 +179,7 @@ export default function WishlistClient() {
                 <ProductCard
                   key={product.id}
                   product={product}
-                  className="product-item col-lg-3 col-md-4 col-sm-6 col-xs-6 col-ts-12 style-1"
+                  className="product-item col-lg-3 col-md-4 col-sm-6 col-xs-6 col-ts-6 style-1"
                 />
               ))}
             </div>
